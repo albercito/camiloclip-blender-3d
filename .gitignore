@@ -1,0 +1,11 @@
+# Secretos: NUNCA subir a GitHub
+.env
+*.env
+.env.*
+!.env.ejemplo
+
+# Renders y revisión
+revision/
+*.mp4
+*.blend1
+__pycache__/

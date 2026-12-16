@@ -1,6 +1,6 @@
 ---
 name: camiloclip-blender-3d
-description: Crea videos verticales 9:16 de CamiloClip en Blender (Windows) estilo mundo-diorama 3D de ALTA DENSIDAD visual - escenarios miniatura completos y poblados a hora dorada, textura procedural en cada superficie, detalle secundario en cada asset, cientos de instancias (bosque, multitud, props), Jose humano detallado parecido a él dentro de la escena, cámara en vuelo continuo, cifras y datos como objetos del mundo. Úsala cuando Jose pida un video CamiloClip animado en Blender a partir de un guion o idea y su voz grabada de ElevenLabs, con escenas sincronizadas segundo a segundo con la narración, subtítulos en mayúsculas con palabra clave amarilla, sonido a tiempo, voto A/B y tarjeta final CamiloClip.
+description: Crea videos verticales 9:16 de CamiloClip en Blender (Windows) estilo mundo-diorama 3D de ALTA DENSIDAD visual - escenarios miniatura completos y poblados a hora dorada, textura procedural en cada superficie, detalle secundario en cada asset, cientos de instancias (bosque, multitud, props), Jose humano detallado parecido a él dentro de la escena, cámara en vuelo continuo, cifras y datos como objetos del mundo. Úsala cuando Jose pida un video CamiloClip animado en Blender a partir de un guion o idea, generando su voz automáticamente con ElevenLabs (o usando el audio que adjunte), con escenas sincronizadas segundo a segundo con la narración, subtítulos en mayúsculas con palabra clave amarilla, sonido a tiempo, voto A/B y tarjeta final CamiloClip.
 ---
 
 # CamiloClip Blender 3D — mundos diorama de alta densidad
@@ -158,17 +158,39 @@ a Jose. «Si se ve low poly, está mal»:
 
 ## Flujo de trabajo
 
-### 1. Entrada
-Jose te da el guion (o solo la idea) y el audio de su voz
-(ElevenLabs). La primera vez puede adjuntar su foto para construir su
-personaje. Si falta el audio, pídelo en una línea y espera; no
-inventes la voz. Si solo trae la idea, escribe tú el guion en su
-formato (mínimo 1 minuto, directo al caso sin entrada larga) y
-muéstraselo en pocas líneas antes de animar.
+### 1. Entrada y voz automática con ElevenLabs
+Jose te da solo la idea o el guion. La voz la generas tú:
+
+- **Si Jose adjunta el audio de su voz**, úsalo tal cual.
+- **Si no adjunta audio**, genera la voz con ElevenLabs:
+  `python scripts/voz_elevenlabs.py guion.txt voz.mp3`
+  Lee la API key de la variable de entorno `ELEVENLABS_API_KEY` y su
+  voz de `ELEVENLABS_VOICE_ID`, modelo `eleven_multilingual_v2`
+  (español). Guarda además `voz.palabras.json` con los tiempos por
+  palabra que devuelve ElevenLabs: úsalos para los subtítulos y para
+  el plan segundo a segundo, sin transcribir nada.
+- **Configuración una sola vez** (guíalo en español simple si falta):
+  1. En elevenlabs.io, perfil → API Keys → crear key.
+  2. En Windows: `setx ELEVENLABS_API_KEY "su-key"` y cerrar/abrir
+     la terminal.
+  3. `python scripts/voz_elevenlabs.py --listar-voces` para ver sus
+     voces y `setx ELEVENLABS_VOICE_ID "el-id-de-su-voz"`.
+- **La key nunca se pega en el chat, nunca se escribe en el código
+  ni se sube a GitHub.** Solo variable de entorno o `.env` local
+  (ya está en `.gitignore`). Si el script dice que falta la key, es
+  inválida o no quedan créditos, dile a Jose en una línea qué pasa y
+  ofrécele la salida: adjuntar su audio ya grabado. No inventes la
+  voz con otra cosa sin avisarle.
+- La primera vez puede adjuntar su foto para construir su personaje.
+  Si solo trae la idea, escribe tú el guion en su formato (mínimo
+  1 minuto, directo al caso sin entrada larga), muéstraselo en pocas
+  líneas y genera la voz con ese guion.
 
 ### 2. Plan segundo a segundo (antes de animar)
-- Transcribe el audio con tiempos por palabra (Whisper local o el
-  alineador que tengas) y genera `plan.json`: por frase, segundo de
+- Tiempos por palabra: si la voz salió de `voz_elevenlabs.py`, usa
+  su `voz.palabras.json` (timestamps de ElevenLabs). Si Jose adjuntó
+  el audio, transcríbelo con tiempos por palabra (Whisper local o el
+  alineador que tengas). Con eso genera `plan.json`: por frase, segundo de
   inicio/fin, mundo, acción visual, cámara, texto en el mundo, sonido.
 - Regla de oro: **lo que la voz dice, pasa en pantalla ese mismo
   segundo, casi siempre literal.** Dice una cifra → cifra en valla o
@@ -236,7 +258,38 @@ muéstraselo en pocas líneas antes de animar.
   Renderiza por mundos/bloques y une con ffmpeg; un fallo no pierde
   el video entero. Si hay que recortar, recorta samples o fondo
   lejano, nunca textura, detalle del dato ni a Jose.
-- Entrega un solo MP4 final `camiloclip-<tema>.mp4` y dile dónde quedó.
+- Entrega un solo MP4 final `camiloclip-<tema>.mp4` y dile dónde
+  quedó, pero SOLO después de la verificación final de abajo.
+
+### 8. Verificación final obligatoria (antes de entregar, siempre)
+Nunca entregues sin verificar TODO. Jose lo pidió expreso: que todo
+esté bien y vaya acorde.
+
+1. Corre `python scripts/verificar.py camiloclip-<tema>.mp4`: mide
+   duración, resolución 1080×1920, fps, volumen (≈ −14 LUFS, pico
+   ≤ −1 dBTP), silencios/cortes de audio, y extrae fotogramas del
+   inicio, medio, final y cada pocos segundos a `revision/`.
+2. Revisa a ojo esos fotogramas Y el video completo, escena por
+   escena, contra esta lista:
+   - [ ] Nivel de detalle: nada low-poly pelado, textura en todo,
+         densidad sin huecos (lista de verificación de calidad).
+   - [ ] Sincronía voz-animación segundo a segundo: lo que la voz
+         dice pasa en pantalla ese mismo segundo, dato incluido.
+   - [ ] Subtítulos palabra por palabra, a tiempo, sin errores de
+         ortografía, palabra clave en amarillo, sin tapar el dato.
+   - [ ] Jose consistente en cada escena (cara, gorra roja con P,
+         reloj, cadena), sin deformaciones ni cambios de diseño.
+   - [ ] Audio sin cortes ni pausas muertas, voz clara, música con
+         ducking, efectos a tiempo, −14 LUFS.
+   - [ ] Voto A/B dicho en voz alta y visible en pantalla.
+   - [ ] Tarjeta final «CamiloClip» con la o, completa 1,5–2 s.
+   - [ ] Duración (mínimo 1 minuto salvo prueba) y formato
+         1080×1920, 30 fps, MP4 que abre bien.
+3. Si algo falla, corrige y vuelve a renderizar SOLO esa parte,
+   rearma el MP4 y repite la verificación completa. No entregues
+   «casi bien» ni le pases a Jose el trabajo de encontrar fallos.
+4. Entrega solo cuando todo pase, con un resumen corto en español
+   simple: qué verificaste y que todo quedó acorde.
 
 ## Scripts de apoyo
 
@@ -261,8 +314,16 @@ muéstraselo en pocas líneas antes de animar.
   zapatos con cordones), versión mundo y héroe, listo para asset.
 - `scripts/subtitulos.py` — subtítulos `.ass` en golpes de palabras
   con la palabra clave en amarillo, desde JSON de palabras con tiempos.
+- `scripts/voz_elevenlabs.py` — genera la voz de Jose con ElevenLabs
+  desde el guion (key en `ELEVENLABS_API_KEY`, voz en
+  `ELEVENLABS_VOICE_ID`, modelo multilingual v2) y guarda
+  `voz.palabras.json` con tiempos por palabra para sincronizar.
+  `--listar-voces` muestra sus voces con su id.
 - `scripts/mezcla_audio.py` — mezcla voz + música con ducking +
   efectos con ffmpeg, normaliza a −14 LUFS.
+- `scripts/verificar.py` — verificación final con ffprobe/ffmpeg:
+  duración, resolución, volumen LUFS, silencios y fotogramas de
+  revisión (inicio/medio/final/cada N segundos).
 
 Adapta los scripts a cada video; no los trates como intocables, pero
 mantén el nivel de detalle, la densidad y los personajes fijos.
@@ -283,3 +344,6 @@ mantén el nivel de detalle, la densidad y los personajes fijos.
   prueba de 20 segundos.
 - Habla en español simple y corto. Jose pega prompts cortos: no le
   devuelvas listas técnicas largas.
+- La API key de ElevenLabs nunca en el chat, el código ni GitHub:
+  solo variable de entorno o `.env` local ignorado.
+- Nunca entregues sin la verificación final completa (paso 8).

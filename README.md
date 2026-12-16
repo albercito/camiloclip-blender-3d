@@ -76,3 +76,39 @@ palabra por palabra, detalle (nada low-poly), tu personaje
 consistente, audio a −14 LUFS sin cortes, voto A/B en voz alta y
 tarjeta «CamiloClip» con la o. Si algo falla, lo corrige y vuelve a
 renderizar esa parte antes de entregar.
+
+## Un proyecto por video (ahorro de créditos)
+
+Cada video terminado y aceptado cierra ese proyecto. El video
+siguiente se hace en otro lugar: carpeta nueva y conversación nueva
+en Claude. No sigas haciendo videos en la misma ventana larga.
+
+**Por qué ahorra:** en una ventana larga, cada mensaje que mandas
+reenvía toda la conversación anterior (los guiones, planes y errores
+de los videos viejos) y eso gasta créditos en cada mensaje. En una
+ventana limpia, Claude solo carga la skill y tu guion nuevo: el
+mismo trabajo por mucho menos.
+
+Así funciona:
+
+1. **Cada video tiene su carpeta**, con todo lo suyo adentro:
+   `proyectos/AAAA-MM-DD-nombre-del-video/` (guion, voz, escenas,
+   renders y el video final). Nunca se mezclan videos en una carpeta.
+2. **Cuando aceptas el video** («así está bien»), el proyecto se
+   marca terminado: queda guardado un resumen corto (guion, voto y
+   ajustes que funcionaron) y esa conversación se cierra. No se
+   sigue trabajando ahí.
+3. **Para el próximo video, abre una conversación NUEVA** en Claude
+   Code y pega este prompt, listo para copiar:
+
+```text
+Usa la skill camiloclip-blender-3d para un video NUEVO. Crea una carpeta nueva en proyectos/ con la fecha de hoy y el nombre del video, trabaja solo ahí y no toques los proyectos anteriores. Genera mi voz con ElevenLabs, haz primero la prueba de 20 segundos y dime cuánto tardará el video completo. Este es el guion: [pegar el guion]
+```
+
+4. **No pierdes nada al cambiar de ventana:** la skill ya instalada,
+   tu personaje Jose guardado, tu voz de ElevenLabs configurada y
+   los ajustes de render se reutilizan en cada proyecto sin rehacer
+   nada.
+5. **Si quieres un cambio en un video ya aceptado**, se abre ese
+   proyecto puntual, se hace el cambio y se cierra otra vez. Esa
+   ventana no se usa para el video siguiente.

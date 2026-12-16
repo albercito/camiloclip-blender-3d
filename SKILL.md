@@ -1,6 +1,6 @@
 ---
 name: camiloclip-blender-3d
-description: Crea videos verticales 9:16 de CamiloClip en Blender (Windows) estilo mundo-diorama 3D de ALTA DENSIDAD visual - escenarios miniatura completos y poblados a hora dorada, textura procedural en cada superficie, detalle secundario en cada asset, cientos de instancias (bosque, multitud, props), Jose humano detallado parecido a él dentro de la escena, cámara en vuelo continuo, cifras y datos como objetos del mundo. Úsala cuando Jose pida un video CamiloClip animado en Blender a partir de un guion o idea, generando su voz automáticamente con ElevenLabs (o usando el audio que adjunte), con escenas sincronizadas segundo a segundo con la narración, subtítulos en mayúsculas con palabra clave amarilla, sonido a tiempo, voto A/B y tarjeta final CamiloClip.
+description: Crea videos verticales 9:16 de CamiloClip en Blender (Windows) estilo mundo-diorama 3D de ALTA DENSIDAD visual - escenarios miniatura completos y poblados a hora dorada, textura procedural en cada superficie, detalle secundario en cada asset, cientos de instancias (bosque, multitud, props), Jose humano detallado parecido a él dentro de la escena, cámara en vuelo continuo, cifras y datos como objetos del mundo. Úsala cuando Jose pida un video CamiloClip animado en Blender a partir de un guion o idea, generando su voz automáticamente con ElevenLabs (o usando el audio que adjunte), con escenas sincronizadas segundo a segundo con la narración, subtítulos en mayúsculas con palabra clave amarilla, sonido a tiempo, voto A/B y tarjeta final CamiloClip. Cada video va en su propio proyecto (carpeta nueva y conversación nueva) para no gastar créditos en ventanas largas.
 ---
 
 # CamiloClip Blender 3D — mundos diorama de alta densidad
@@ -156,10 +156,70 @@ a Jose. «Si se ve low poly, está mal»:
 - [ ] ¿El dato de la voz está como objeto del mundo en ese segundo?
 - [ ] ¿Render a 1080×1920 con los samples de abajo, sin ruido?
 
+## Un proyecto por video (ahorro de créditos)
+
+Regla de Jose: **cada video terminado y aceptado cierra ese
+proyecto.** El video siguiente se crea en otro proyecto, en otro
+lugar: carpeta nueva y conversación nueva en Claude Code. Nunca se
+siguen haciendo videos en la misma ventana larga.
+
+**Por qué ahorra créditos:** en una conversación larga, cada mensaje
+nuevo reenvía todo el historial anterior (guiones, planes, errores,
+renders de videos viejos) y eso se cobra en cada mensaje. Una ventana
+limpia solo carga la skill y el guion nuevo: lo mismo, por mucho
+menos.
+
+1. **Cada video vive en su propia carpeta**, con todo lo suyo adentro
+   y nada de otros videos:
+
+   ```text
+   proyectos/AAAA-MM-DD-nombre-del-video/
+     guion.txt  voz.mp3  voz.palabras.json  plan.json
+     escenas/  renders/  revision/
+     camiloclip-<tema>.mp4  resumen.md
+   ```
+
+   Nunca mezcles videos en la misma carpeta ni reutilices la carpeta
+   de un video anterior para uno nuevo.
+2. **Cuando Jose acepta el video** («así está bien», «me gusta,
+   déjalo así», «listo»), el proyecto se marca terminado: guarda
+   `resumen.md` en su carpeta con el guion final, el voto A/B, los
+   mundos usados y los ajustes que funcionaron, dile en una línea
+   que el proyecto quedó cerrado y **no sigas trabajando en esa
+   conversación**. Esa ventana ya cumplió.
+3. **Para el video siguiente: conversación NUEVA en Claude Code**
+   (ventana limpia) y carpeta nueva del punto 1. La skill se carga
+   desde cero, sin arrastrar el historial largo que gasta créditos
+   en cada mensaje. Si Jose trae un video nuevo en una ventana ya
+   larga, recuérdale en una línea que lo abra en ventana nueva y
+   pásale el prompt del punto 5.
+4. **Lo que se reutiliza entre proyectos sin gastar nada:** la skill
+   ya instalada, el asset del personaje Jose guardado
+   (`personajes.blend`, fuera de las carpetas de proyecto, enlazado
+   en cada video), la configuración de ElevenLabs (variables de
+   entorno) y los ajustes de render de esta skill. Nada de eso se
+   rehace ni se vuelve a explicar en cada ventana.
+5. **Prompt para empezar un video nuevo en ventana limpia** (el que
+   Jose pega, listo para copiar):
+
+   ```text
+   Usa la skill camiloclip-blender-3d para un video NUEVO. Crea una carpeta nueva en proyectos/ con la fecha de hoy y el nombre del video, trabaja solo ahí y no toques los proyectos anteriores. Genera mi voz con ElevenLabs, haz primero la prueba de 20 segundos y dime cuánto tardará el video completo. Este es el guion: [pegar el guion]
+   ```
+
+6. **Si Jose pide un cambio en un video ya aceptado**, se abre ese
+   proyecto puntual (su carpeta, ventana nueva si la original ya se
+   cerró), se hace solo ese cambio, se verifica y se cierra otra
+   vez actualizando su `resumen.md`. No se convierte en la ventana
+   para hacer el próximo video.
+
 ## Flujo de trabajo
 
 ### 1. Entrada y voz automática con ElevenLabs
 Jose te da solo la idea o el guion. La voz la generas tú:
+
+- **Primero, carpeta nueva:** crea `proyectos/AAAA-MM-DD-nombre-del-
+  video/` y trabaja solo ahí (ver «Un proyecto por video» arriba).
+  Guion, voz, escenas, renders y MP4 final viven en esa carpeta.
 
 - **Si Jose adjunta el audio de su voz**, úsalo tal cual.
 - **Si no adjunta audio**, genera la voz con ElevenLabs:
@@ -290,6 +350,10 @@ esté bien y vaya acorde.
    «casi bien» ni le pases a Jose el trabajo de encontrar fallos.
 4. Entrega solo cuando todo pase, con un resumen corto en español
    simple: qué verificaste y que todo quedó acorde.
+5. Cuando Jose acepte el video, cierra el proyecto: guarda
+   `resumen.md` en su carpeta y no sigas en esa conversación. El
+   próximo video va en carpeta nueva y ventana nueva (ver «Un
+   proyecto por video (ahorro de créditos)» arriba).
 
 ## Scripts de apoyo
 
@@ -347,3 +411,6 @@ mantén el nivel de detalle, la densidad y los personajes fijos.
 - La API key de ElevenLabs nunca en el chat, el código ni GitHub:
   solo variable de entorno o `.env` local ignorado.
 - Nunca entregues sin la verificación final completa (paso 8).
+- Un proyecto por video: carpeta nueva y conversación nueva para
+  cada video; al aceptarlo Jose, el proyecto se cierra y esa ventana
+  no se sigue usando, para no gastar créditos en historial viejo.

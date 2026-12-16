@@ -25,9 +25,19 @@ enlázalos en cada video. Nunca los rediseñes entre escenas ni entre
 videos: misma cara, mismo rasgo de identidad, solo cambia el vestuario
 si el guion lo pide.
 
-- **Babe (protagonista/narrador visual):** gorra roja con la P blanca,
-  Apple Watch negro en la muñeca, cadena de oro cubana fina. Es el
-  personaje que Jose ya aprobó; aparece en casi todos los videos.
+- **Jose (protagonista/narrador visual):** humano en caricatura 3D toon
+  con contorno negro, parecido a Jose: rasgos faciales basados en su
+  foto de referencia (forma de cara, tono de piel, pelo, cejas, nariz y
+  sonrisa), gorra roja de béisbol con la P blanca, reloj negro en la
+  muñeca y cadena de oro fina. Jose puede adjuntar su foto la primera
+  vez; con ella construyes el personaje UNA sola vez, lo guardas como
+  asset y lo reutilizas consistente entre escenas y entre videos, sin
+  rediseñarlo. Si no adjunta foto, pídesela en una línea la primera vez
+  y, mientras tanto, usa un joven dominicano genérico con esos rasgos
+  fijos. Nada de criaturas ni mascotas como protagonista: es Jose humano.
+- **Babe (secundario opcional):** la criatura con gorra roja, reloj
+  negro y cadena dorada puede aparecer solo como personaje secundario
+  o cameo si el guion lo pide; nunca sustituye a Jose.
 - **Secundarios:** un rasgo grande y legible por personaje (sombrero,
   pelo, bigote, lentes, uniforme). Silueta inconfundible a distancia.
 - Proporciones propias: cabeza grande (≈40 % del cuerpo), cuerpo
@@ -45,8 +55,8 @@ si el guion lo pide.
 - Motor Eevee (rápido en Windows). Materiales toon: color plano +
   1–2 tonos de sombra. Contorno negro grueso en personajes y objetos
   clave (método inverted hull o Line Art; ver `scripts/blender_scene.py`).
-- Paleta por escena: 2–3 colores dominantes por locación; Babe conserva
-  su rojo para reconocerse en cualquier fondo. Viñeta suave en bordes.
+- Paleta por escena: 2–3 colores dominantes por locación; Jose conserva
+  el rojo de su gorra para reconocerse en cualquier fondo. Viñeta suave en bordes.
 - Fondos simples pero con utilería que cuenta la historia: letreros,
   pantallas, relojes, placas con texto legible y grande.
 - Luz natural suave, sombras azuladas ligeras. Nada de low-poly, puffy
@@ -56,7 +66,8 @@ si el guion lo pide.
 ## Flujo de trabajo
 
 ### 1. Entrada
-Jose te da el guion y el audio de su voz (ElevenLabs). Si falta el
+Jose te da el guion y el audio de su voz (ElevenLabs). La primera vez
+puede adjuntar también su foto para construir su personaje parecido a él. Si falta el
 audio, pídelo en una línea y espera; no inventes la voz. Si falta el
 guion, pídelo igual.
 
@@ -126,9 +137,11 @@ guion, pídelo igual.
 - `scripts/blender_scene.py` — plantilla de escena vertical 1080×1920,
   Eevee, cámara, luz, materiales toon y contorno. Se corre dentro de
   Blender: `blender --background --python scripts/blender_scene.py`.
-- `scripts/personaje_babe.py` — construye a Babe con sus rasgos fijos
-  (gorra roja con P blanca, reloj negro, cadena dorada) y expresiones
-  base, listo para guardar como asset y reutilizar.
+- `scripts/personaje_jose.py` — construye a Jose humano con sus rasgos
+  fijos (cara, pelo, cejas, nariz, orejas, gorra roja con P blanca,
+  reloj negro, cadena dorada) y expresiones base, listo para guardar
+  como asset y reutilizar. Ajusta tono de piel, pelo y rasgos según la
+  foto de referencia que Jose adjunte.
 - `scripts/subtitulos.py` — genera subtítulos `.ass` palabra por palabra
   desde un JSON de palabras con tiempos.
 - `scripts/mezcla_audio.py` — mezcla voz + música con ducking + efectos

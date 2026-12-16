@@ -2,14 +2,21 @@
 
 Skill de Claude Code (Windows) que convierte un guion de CamiloClip
 (o solo la idea) + la voz grabada de Jose en un video vertical 9:16
-animado en Blender, estilo **mundo-diorama 3D low-poly construido por
-código**: escenarios miniatura completos a hora dorada, cámara en
-vuelo continuo, cifras y datos como objetos del mundo (vallas,
-letreros, multitudes que forman números), Jose humano parecido a él
-dentro de la escena con su gorra roja, cada acción en el segundo en
-que la narración la dice, subtítulos palabra por palabra con la
-palabra clave en amarillo, sonido a tiempo, voto A/B y tarjeta final
-CamiloClip.
+animado en Blender, estilo **mundo-diorama 3D de alta densidad
+visual**: escenarios miniatura completos y poblados a hora dorada,
+textura procedural en cada superficie (adoquín, ladrillo, tejas,
+césped), detalle secundario en cada objeto (ventanas con marco,
+toldos, faros, espejos, focos en las vallas), cientos de instancias
+(bosque, multitud, props, hierba), cifras y datos como objetos del
+mundo, Jose humano detallado parecido a él dentro de la escena con su
+gorra roja, reloj y cadena de oro, cámara en vuelo continuo con
+motion blur y profundidad de campo, cada acción en el segundo en que
+la narración la dice, subtítulos en mayúsculas con la palabra clave
+en amarillo, sonido a tiempo, voto A/B y tarjeta final CamiloClip.
+
+Nada de low-poly pelado: la skill trae una lista de verificación de
+calidad («si se ve low poly, está mal») que se pasa antes de entregar
+la prueba.
 
 ## Requisitos en Windows
 
@@ -19,6 +26,9 @@ CamiloClip.
 - La voz de Jose grabada (ElevenLabs) en MP3/WAV por cada video.
 - Una foto de Jose la primera vez, para construir su personaje humano
   parecido a él; se guarda y se reutiliza en todos los videos.
+- Recomendado: tarjeta gráfica dedicada. Con este nivel de detalle el
+  render tarda más que un low-poly simple; la skill siempre avisa el
+  tiempo estimado y hace primero una prueba de 20 segundos.
 
 ## Instalación (una sola vez)
 
@@ -36,10 +46,10 @@ Instala esta skill en mi Claude Code: clona https://github.com/albercito/camiloc
 2. Prompt corto:
 
 ```text
-Usa la skill camiloclip-blender-3d con este guion y mi voz adjunta. Haz primero la prueba de 10 segundos y dime cuánto tardará el video completo.
+Usa la skill camiloclip-blender-3d con este guion y mi voz adjunta. Haz primero la prueba de 20 segundos con todo el detalle y dime cuánto tardará el video completo.
 ```
 
 3. Revisa la prueba. Si te gusta, dile «dale, renderiza todo».
 
-El render es cuadro por cuadro y tarda: por eso siempre va primero la
-prueba de 10 segundos y el aviso de tiempo estimado.
+El render es cuadro por cuadro y con este detalle tarda: por eso
+siempre va primero la prueba de 20 segundos y el aviso de tiempo.
